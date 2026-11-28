@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   build-android:
@@ -69,6 +70,19 @@ jobs:
       - name: Package project ZIP
         run: |
           zip -qr build/ShadowSignal-Project.zip . -x ".git/*" ".godot/*" "build/*"
+
+      - name: Remove previous game packages from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
+            | jq -r '.artifacts[] | select(.name | startswith("Shadow-Signal-")) | .id' \
+            | while read -r artifact_id; do
+                curl -fsSL -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                  "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/$artifact_id"
+              done
 
       - name: Upload APK and project ZIP
         uses: actions/upload-artifact@v4

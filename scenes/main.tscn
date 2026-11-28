@@ -31,7 +31,7 @@ environment=SubResource("DarkEnvironment")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation_degrees=Vector3(-55,-25,0)
 light_energy=0.32
-shadow_enabled=true
+shadow_enabled=false
 [node name="Floor" type="StaticBody3D" parent="."]
 position=Vector3(0,-0.2,0)
 [node name="Mesh" type="MeshInstance3D" parent="Floor"]
@@ -47,6 +47,11 @@ use_collision=true
 [node name="LeftWall" type="CSGBox3D" parent="."]
 position=Vector3(-8,2,0)
 size=Vector3(0.5,4,16)
+material=SubResource("WallMat")
+use_collision=true
+[node name="Ceiling" type="CSGBox3D" parent="."]
+position=Vector3(0,4.1,0)
+size=Vector3(16,0.3,16)
 material=SubResource("WallMat")
 use_collision=true
 [node name="RightWall" type="CSGBox3D" parent="."]

@@ -31,7 +31,7 @@ A first-person 3D horror exploration game for Android, built with Godot 4.7.2 St
 
 ## Status
 
-This is an early playable foundation, not a finished game. Android export presets, audio, objectives, save system, and final art assets are still to be added.
+This is an early playable foundation. It now includes an imported CC0 forest creature model with animation clips and a lightweight first-person arms model. Objectives, save system, and final environment art are still in development.
 
 ## Engine
 
@@ -48,9 +48,13 @@ Godot 4.7.2 Stable — official release archive: https://godotengine.org/downloa
 
 There is no update checker or update prompt inside the game. Each new version is downloaded as an APK file and installed manually from the phone's Files app. To install over an existing copy without uninstalling, every build must keep the same Android package ID and use the same persistent signing key, while increasing the Android version code. The current CI workflow still exports a debug APK; a stable signing key must be configured before claiming that APKs can update in place.
 
-## Horror creature asset candidate
+## Imported character models
 
-The project is targeting a mature, unsettling creature design rather than cartoon characters. A suitable lightweight candidate is Forest Stalker, Jointed (12,016 triangles, three simple rigid-node animations, CC0). Its asset page and license are documented here:
-https://3dassets.dev/assets/fps-survival-forest-outpost-creature-stalker-ec567238
+- **Monster:** Forest Monster by Alopex via OpenGameArt. CC0. Imported as `assets/monsters/forest_monster.glb`; includes Idle, Walk, Attack, and Dying clips. Source: https://opengameart.org/content/forest-monster
+- **Player view model:** WRAD ARMS by wriks. CC0. Imported as `assets/player/fps_arms.glb`; optimized first-person arms (about 1,200 triangles, 512×512 texture). Source: https://github.com/wwwriks/wrad-arms
 
-The model file has not yet been imported into the repository. It must be bundled locally and tested in Godot before it is described as part of the game.
+Both model files are bundled locally, so the Android game does not need to download them at runtime.
+
+## Manual APK updates
+
+No update prompt is shown inside the game. Download each new APK and open it from the phone's Files app. Android can install it over the existing app only when the package ID and signing certificate stay identical and the version code increases. This project now increments the Android version to 1.0.1 (version code 2). The CI debug signing key is not persistent between hosted runners yet, so in-place APK updates are not guaranteed until a persistent private release key is configured in GitHub Actions secrets.

@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:
@@ -97,3 +97,19 @@ jobs:
             build/ShadowSignal-Project.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish or replace the latest GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Shadow Signal - Latest Android Version
+          body: |
+            Latest automatically built Android version of Shadow Signal.
+            Download ShadowSignal-debug.apk to install the game.
+            ShadowSignal-Project.zip contains the Godot project files.
+          files: |
+            build/ShadowSignal-debug.apk
+            build/ShadowSignal-Project.zip
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true

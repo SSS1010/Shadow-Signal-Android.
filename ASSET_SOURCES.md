@@ -1,17 +1,18 @@
-# Shadow Signal asset sources
+# Imported asset sources and licenses
 
-These are candidate model sources reviewed for this project. Download and import only the needed optimized models; keep each pack's license file with the project.
+## Forest Monster
+- Creator: Alopex
+- Source: https://opengameart.org/content/forest-monster
+- License: CC0 (confirmed in the CC0 Monsters catalog)
+- Local file: `assets/monsters/forest_monster.glb`
+- Clips listed by the catalog: Idle, Dying, Melee_Hold, Stand, Walk, Attack
+- Catalog record: https://github.com/oosawak/cc0-monsters
 
-## Monster
-- Quaternius Animated Monster Pack: https://quaternius.com/packs/animatedmonster.html
-- License shown by the creator: CC0. Four animated monsters; FBX/OBJ/Blend formats. Prefer one low-poly monster and only the required animations.
+## First-person player arms
+- Creator: wriks
+- Source: https://github.com/wwwriks/wrad-arms
+- License: CC0 1.0 Universal
+- Local file: `assets/player/fps_arms.glb`
+- Approximately 1,200 triangles and 512×512 texture; rigged arms.
 
-## Player
-- Quaternius Universal Base Characters: https://quaternius.com/packs/universalbasecharacters.html
-- License shown by the creator: CC0. Six rigged humanoid base characters, glTF support, optimized topology; listed average about 13k triangles.
-- Animation companion: https://quaternius.com/packs/universalanimationlibrary.html (120+ retargetable animations, CC0).
-
-## Import rules
-- Prefer GLB/glTF, one material where possible, 1K or smaller textures, LODs, and compressed textures.
-- Keep the monster under a modest triangle budget and use baked/static lighting.
-- Do not import the whole asset pack into the Android build; include only selected models and animations.
+Only these two selected models are included in the game. Keep this file with the project when redistributing the assets.

@@ -44,10 +44,13 @@ Godot 4.7.2 Stable — official release archive: https://godotengine.org/downloa
 - Compatibility renderer, 30 FPS cap, and no real-time scene/flashlight shadows in the low preset.
 - The A05 target is a design goal; performance must still be measured on a physical device.
 
-## Update checking
+## Manual APK updates
 
-The game checks the repository latest GitHub Release and reveals an UPDATE button when its tag is newer than the built-in version. The button opens the release page; Android asks the user to approve installation. Updates must keep the same Android application ID and signing certificate and increase `version/code`, otherwise Android will reject an in-place update. A persistent release signing key and published releases are required before this is a complete APK updater.
+There is no update checker or update prompt inside the game. Each new version is downloaded as an APK file and installed manually from the phone's Files app. To install over an existing copy without uninstalling, every build must keep the same Android package ID and use the same persistent signing key, while increasing the Android version code. The current CI workflow still exports a debug APK; a stable signing key must be configured before claiming that APKs can update in place.
 
-## Candidate model sources
+## Horror creature asset candidate
 
-See `ASSET_SOURCES.md` for free model packs and their licenses. Imported model files are not bundled yet.
+The project is targeting a mature, unsettling creature design rather than cartoon characters. A suitable lightweight candidate is Forest Stalker, Jointed (12,016 triangles, three simple rigid-node animations, CC0). Its asset page and license are documented here:
+https://3dassets.dev/assets/fps-survival-forest-outpost-creature-stalker-ec567238
+
+The model file has not yet been imported into the repository. It must be bundled locally and tested in Godot before it is described as part of the game.

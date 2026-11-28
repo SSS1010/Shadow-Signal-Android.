@@ -10,15 +10,20 @@ var mobile_move := Vector2.ZERO
 var sprinting := false
 var noise_level := 0.0
 var footstep_timer := 0.0
+var view_time := 0.0
+var arms_node: Node3D
+var arms_home := Vector3(0.34,-0.36,-0.58)
 const PLAYER_ARMS_SCENE: PackedScene = preload("res://assets/player/fps_arms.glb")
 func _ready():
  Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
  var arms:=PLAYER_ARMS_SCENE.instantiate()
  arms.name="FirstPersonArms"
  arms.scale=Vector3.ONE*0.55
- arms.position=Vector3(0.34,-0.36,-0.58)
+ arms.position=arms_home
+ arms_node=arms
  $Head/Camera3D.add_child(arms)
 func _physics_process(delta):
+ view_time+=delta
  var keyboard := Vector2(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W)))
  var input_dir := keyboard.normalized() if keyboard.length()>0.1 else mobile_move
  var running := sprinting or Input.is_key_pressed(KEY_SHIFT)
@@ -40,6 +45,10 @@ func _physics_process(delta):
  if not is_on_floor(): velocity.y-=gravity*delta
  else: velocity.y=0.0
  move_and_slide()
+ if is_instance_valid(arms_node):
+  var moving:=Vector2(velocity.x,velocity.z).length()>0.15
+  var bob:=sin(view_time*(13.0 if running else 8.0))*0.012 if moving and is_on_floor() else 0.0
+  arms_node.position=arms_home+Vector3(0.0,bob,0.0)
 func set_mobile_move(value: Vector2): mobile_move=value.limit_length(1.0)
 func set_sprinting(value: bool): sprinting=value
 func look_by(delta_pixels: Vector2):

@@ -18,7 +18,7 @@ func _ready():
  Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
  var arms:=PLAYER_ARMS_SCENE.instantiate()
  arms.name="FirstPersonArms"
- arms.scale=Vector3.ONE*0.55
+ arms.scale=Vector3.ONE*0.38
  arms.position=arms_home
  arms_node=arms
  $Head/Camera3D.add_child(arms)

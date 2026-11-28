@@ -10,7 +10,14 @@ var mobile_move := Vector2.ZERO
 var sprinting := false
 var noise_level := 0.0
 var footstep_timer := 0.0
-func _ready(): Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+const PLAYER_ARMS_SCENE: PackedScene = preload("res://assets/player/fps_arms.glb")
+func _ready():
+ Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+ var arms:=PLAYER_ARMS_SCENE.instantiate()
+ arms.name="FirstPersonArms"
+ arms.scale=Vector3.ONE*0.55
+ arms.position=Vector3(0.34,-0.36,-0.58)
+ $Head/Camera3D.add_child(arms)
 func _physics_process(delta):
  var keyboard := Vector2(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W)))
  var input_dir := keyboard.normalized() if keyboard.length()>0.1 else mobile_move

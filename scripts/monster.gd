@@ -5,6 +5,8 @@ const MONSTER_SCENE: PackedScene = preload("res://assets/monsters/forest_monster
 var player: CharacterBody3D
 var audio_system: Node
 var alerted := false
+var lost_sight_timer := 0.0
+var attack_cooldown := 0.0
 var monster_model: Node3D
 var animation_player: AnimationPlayer
 
@@ -13,7 +15,7 @@ func _ready():
  audio_system=get_parent().get_node("HorrorAudio")
  monster_model=MONSTER_SCENE.instantiate()
  monster_model.name="ForestMonsterModel"
- monster_model.scale=Vector3.ONE*0.9
+ monster_model.scale=Vector3.ONE*1.0
  add_child(monster_model)
  animation_player=_find_animation_player(monster_model)
  _play_animation(["Idle","idle","Stand"])
@@ -42,25 +44,29 @@ func _play_animation(names: Array):
 
 func _physics_process(delta):
  if not is_instance_valid(player): return
+ attack_cooldown=maxf(0.0,attack_cooldown-delta)
  var offset:=player.global_position-global_position
  offset.y=0
  var distance:=offset.length()
- if not alerted and distance<hearing_distance and player.noise_level>0.7:
+ if not alerted and distance<hearing_distance and player.noise_level>0.45:
   alerted=true
   audio_system.play_monster_alert()
  if alerted:
-  if distance>1.6:
+  if distance>1.35:
    var dir:=offset.normalized()
-   velocity.x=dir.x*chase_speed
-   velocity.z=dir.z*chase_speed
+   velocity.x=move_toward(velocity.x,dir.x*chase_speed,10.0*delta)
+   velocity.z=move_toward(velocity.z,dir.z*chase_speed,10.0*delta)
    look_at(Vector3(player.global_position.x,global_position.y,player.global_position.z),Vector3.UP)
    _play_animation(["Walk","walk","Run","run"])
   else:
-   velocity.x=0
-   velocity.z=0
+   velocity.x=move_toward(velocity.x,0.0,12.0*delta)
+   velocity.z=move_toward(velocity.z,0.0,12.0*delta)
    _play_animation(["Attack","attack","Melee_Hold"])
-  if distance>hearing_distance*1.8:
-   alerted=false
+  if distance>hearing_distance*2.2:
+   lost_sight_timer+=delta
+   if lost_sight_timer>2.5:
+    alerted=false
+    lost_sight_timer=0.0
    _play_animation(["Idle","idle","Stand"])
  else:
   velocity.x=move_toward(velocity.x,0.0,delta)

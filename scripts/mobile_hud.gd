@@ -9,6 +9,14 @@ var flashlight_button: Button
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
+
+	var hint := Label.new()
+	hint.text = "LEFT SIDE: MOVE     RIGHT SIDE: LOOK"
+	hint.position = Vector2(20, 18)
+	hint.add_theme_font_size_override("font_size", 18)
+	hint.add_theme_color_override("font_color", Color(0.82, 0.86, 0.9, 0.8))
+	add_child(hint)
+
 	var button := Button.new()
 	flashlight_button = button
 	button.text = "LIGHT"

@@ -5,8 +5,8 @@ const MONSTER_SCENE: PackedScene = preload("res://assets/monsters/forest_monster
 @export var hearing_distance := 20.0
 @export var chase_speed := 5.0
 @export var acceleration := 12.0
-@export var stop_distance := 1.15
-@export var model_scale := 0.65
+@export var stop_distance := 0.95
+@export var model_scale := 0.42
 
 var player: CharacterBody3D
 var audio_system: Node
@@ -27,10 +27,10 @@ func _ready() -> void:
 		_play_animation(["Idle", "idle", "Stand"])
 	var hit := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
-	shape.radius = 0.34
-	shape.height = 1.55
+	shape.radius = 0.27
+	shape.height = 1.25
 	hit.shape = shape
-	hit.position.y = 0.78
+	hit.position.y = 0.63
 	add_child(hit)
 
 func _find_animation_player(node: Node) -> AnimationPlayer:

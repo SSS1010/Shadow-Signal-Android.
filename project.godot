@@ -3,6 +3,7 @@
 config_version=5
 
 [application]
+run/max_fps=30
 config/name="Shadow Signal"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

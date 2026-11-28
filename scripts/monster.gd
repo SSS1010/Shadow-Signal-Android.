@@ -5,7 +5,8 @@ const MONSTER_SCENE: PackedScene = preload("res://assets/monsters/forest_monster
 @export var hearing_distance := 20.0
 @export var chase_speed := 5.0
 @export var acceleration := 12.0
-@export var stop_distance := 1.45
+@export var stop_distance := 1.15
+@export var model_scale := 0.65
 
 var player: CharacterBody3D
 var audio_system: Node
@@ -20,16 +21,16 @@ func _ready() -> void:
 	monster_model = MONSTER_SCENE.instantiate() as Node3D
 	if monster_model:
 		monster_model.name = "ForestMonsterModel"
-		monster_model.scale = Vector3.ONE
+		monster_model.scale = Vector3.ONE * model_scale
 		add_child(monster_model)
 		animation_player = _find_animation_player(monster_model)
 		_play_animation(["Idle", "idle", "Stand"])
 	var hit := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
-	shape.radius = 0.48
-	shape.height = 2.1
+	shape.radius = 0.34
+	shape.height = 1.55
 	hit.shape = shape
-	hit.position.y = 1.05
+	hit.position.y = 0.78
 	add_child(hit)
 
 func _find_animation_player(node: Node) -> AnimationPlayer:
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	if not alerted and distance <= hearing_distance and player.noise_level >= 0.45:
 		alerted = true
 		lost_target_timer = 0.0
-		if is_instance_valid(audio_system):
+		if is_instance_valid(audio_system) and audio_system.has_method("play_monster_alert"):
 			audio_system.play_monster_alert()
 	if alerted:
 		if distance > stop_distance:

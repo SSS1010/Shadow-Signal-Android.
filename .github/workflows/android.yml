@@ -66,10 +66,16 @@ jobs:
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/ShadowSignal-debug.apk
 
-      - name: Upload APK
+      - name: Package project ZIP
+        run: |
+          zip -qr build/ShadowSignal-Project.zip . -x ".git/*" ".godot/*" "build/*"
+
+      - name: Upload APK and project ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Shadow-Signal-Android-debug
-          path: build/ShadowSignal-debug.apk
+          name: Shadow-Signal-Android-package
+          path: |
+            build/ShadowSignal-debug.apk
+            build/ShadowSignal-Project.zip
           if-no-files-found: error
           retention-days: 14

@@ -12,13 +12,13 @@ var noise_level := 0.0
 var footstep_timer := 0.0
 var view_time := 0.0
 var arms_node: Node3D
-var arms_home := Vector3(0.34,-0.36,-0.58)
+var arms_home := Vector3(0.27,-0.43,-0.62)
 const PLAYER_ARMS_SCENE: PackedScene = preload("res://assets/player/fps_arms.glb")
 func _ready():
  Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
  var arms:=PLAYER_ARMS_SCENE.instantiate()
  arms.name="FirstPersonArms"
- arms.scale=Vector3.ONE*0.38
+ arms.scale=Vector3.ONE*0.22
  arms.position=arms_home
  arms_node=arms
  $Head/Camera3D.add_child(arms)
@@ -47,7 +47,7 @@ func _physics_process(delta):
  move_and_slide()
  if is_instance_valid(arms_node):
   var moving:=Vector2(velocity.x,velocity.z).length()>0.15
-  var bob:=sin(view_time*(13.0 if running else 8.0))*0.012 if moving and is_on_floor() else 0.0
+  var bob:=sin(view_time*(13.0 if running else 8.0))*0.006 if moving and is_on_floor() else 0.0
   arms_node.position=arms_home+Vector3(0.0,bob,0.0)
 func set_mobile_move(value: Vector2): mobile_move=value.limit_length(1.0)
 func set_sprinting(value: bool): sprinting=value
